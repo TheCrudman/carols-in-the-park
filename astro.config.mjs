@@ -3,6 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import alpinejs from '@astrojs/alpinejs';
 
 export default defineConfig({
+  site: 'https://carolsinthepark.nz',
   integrations: [tailwind(), alpinejs()],
   image: {
     service: {
