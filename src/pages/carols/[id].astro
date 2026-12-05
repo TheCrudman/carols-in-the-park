@@ -11,6 +11,18 @@ export function getStaticPaths() {
 }
 
 const { carol } = Astro.props
+
+// A line wrapped in *asterisks* is a refrain and is shown in italics.
+const parseLyrics = (lines: string[]) =>
+  lines.map((line) => {
+    const refrain = line.match(/^\*(.+)\*$/)
+    return refrain
+      ? { text: refrain[1], refrain: true }
+      : { text: line, refrain: false }
+  })
+
+const enLyrics = parseLyrics(carol.en.lyrics)
+const zhLyrics = parseLyrics(carol.zh?.lyrics ?? carol.en.lyrics)
 ---
 
 <Layout
@@ -31,9 +43,16 @@ const { carol } = Astro.props
         <div data-carol-lyrics>
           <div data-en-lyrics>
             {
-              carol.en.lyrics.map((line) =>
-                line ? (
-                  <p class="text-lg leading-tight text-gray-700">{line}</p>
+              enLyrics.map((line) =>
+                line.text ? (
+                  <p
+                    class:list={[
+                      'text-lg leading-tight text-gray-700',
+                      { italic: line.refrain },
+                    ]}
+                  >
+                    {line.text}
+                  </p>
                 ) : (
                   <div class="h-6" />
                 )
@@ -42,21 +61,18 @@ const { carol } = Astro.props
           </div>
           <div data-zh-lyrics class="hidden">
             {
-              carol.zh?.lyrics ? (
-                carol.zh.lyrics.map((line) =>
-                  line ? (
-                    <p class="text-lg leading-tight text-gray-700">{line}</p>
-                  ) : (
-                    <div class="h-6" />
-                  )
-                )
-              ) : (
-                carol.en.lyrics.map((line) =>
-                  line ? (
-                    <p class="text-lg leading-tight text-gray-700">{line}</p>
-                  ) : (
-                    <div class="h-6" />
-                  )
+              zhLyrics.map((line) =>
+                line.text ? (
+                  <p
+                    class:list={[
+                      'text-lg leading-tight text-gray-700',
+                      { italic: line.refrain },
+                    ]}
+                  >
+                    {line.text}
+                  </p>
+                ) : (
+                  <div class="h-6" />
                 )
               )
             }
