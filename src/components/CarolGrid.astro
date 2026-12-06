@@ -1,24 +1,25 @@
 ---
 import CarolCard from './CarolCard.astro'
 import { carols } from '../data/carols'
+
+// The language switch only appears in years when a carol has a translation.
+const hasTranslations = carols.some((carol) => carol.zh)
 ---
 
-<div class="container px-4 py-12 mx-auto">
+<section id="carols" class="px-5 mx-auto w-full max-w-3xl scroll-mt-4">
   <h2
-    class="mb-8 text-3xl font-semibold text-center"
+    class="text-3xl font-bold leading-tight font-display"
     data-heading
-    data-en-title="Carols We're Singing Tonight"
+    data-en-title="Carols We’re Singing Tonight"
     data-zh-title="今晚我们将演唱的圣诞颂歌"
   >
     Carols We&#8217;re Singing Tonight
   </h2>
-  <div
-    class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-    data-carol-grid
-  >
+  <p class="mt-1 text-mist">Tap a carol to sing along.</p>
+  <ul class="grid grid-cols-1 gap-2.5 mt-4 sm:grid-cols-2" data-carol-grid>
     {
       carols.map((carol) => (
-        <div key={carol.id}>
+        <li>
           <CarolCard
             title={carol.en.title}
             id={carol.id}
@@ -26,53 +27,42 @@ import { carols } from '../data/carols'
             data-en-title={carol.en.title}
             data-zh-title={carol.zh?.title || carol.en.title}
           />
-        </div>
+        </li>
       ))
     }
-  </div>
-</div>
+  </ul>
+</section>
 
-<script is:inline>
-  function updateContent(language) {
+{
+  hasTranslations && (
+    <script is:inline>
+  function updateCarolList(language) {
     if (!language) {
       language = localStorage.getItem('selectedLanguage') || 'en'
     }
-
-    // Update heading
     const heading = document.querySelector('[data-heading]')
     if (heading) {
-      const enTitle = heading.getAttribute('data-en-title')
-      const zhTitle = heading.getAttribute('data-zh-title')
-      heading.textContent = language === 'zh' ? zhTitle : enTitle
+      heading.textContent =
+        language === 'zh'
+          ? heading.getAttribute('data-zh-title')
+          : heading.getAttribute('data-en-title')
     }
-
-    // Update carol titles
-    const cards = document.querySelectorAll('[data-carol-card]')
-    cards.forEach((card) => {
+    document.querySelectorAll('[data-carol-card]').forEach((card) => {
       const titleElement = card.querySelector('.carol-title')
       if (titleElement) {
-        const enTitle = card.getAttribute('data-en-title')
-        const zhTitle = card.getAttribute('data-zh-title')
-        titleElement.textContent = language === 'zh' ? zhTitle : enTitle
+        titleElement.textContent =
+          language === 'zh'
+            ? card.getAttribute('data-zh-title')
+            : card.getAttribute('data-en-title')
       }
     })
   }
-
-  // Initialize when DOM is ready
-  function initializePage() {
-    const storedLanguage = localStorage.getItem('selectedLanguage') || 'en'
-    updateContent(storedLanguage)
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializePage)
-  } else {
-    initializePage()
-  }
-
+  updateCarolList()
   document.addEventListener('language-change', (event) => {
     if (event.detail && event.detail.language) {
-      updateContent(event.detail.language)
+      updateCarolList(event.detail.language)
     }
   })
-</script>
+    </script>
+  )
+}

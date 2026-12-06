@@ -1,34 +1,32 @@
 ---
 import { Image } from 'astro:assets'
-import shoreBaptistLogo from '../../public/shore_baptist_logo.png'
+import shoreBaptistLogo from '../../public/shore-baptist-logo.png'
 ---
 
-<footer class="py-8 mt-auto bg-white">
-  <div class="container px-4 mx-auto">
-    <div class="flex flex-col justify-center items-center">
-      <a
+<footer class="px-5 pt-10 pb-10 mt-auto">
+  <div class="flex flex-col gap-3.5 items-center mx-auto max-w-3xl text-center">
+    <a
+      href="https://www.shorebaptist.org.nz/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex px-5 py-3 bg-white rounded-2xl"
+    >
+      <Image
+        src={shoreBaptistLogo}
+        alt="Shore Baptist Church"
+        class="w-40 h-auto"
+        width={320}
+        format="webp"
+        quality={90}
+      />
+    </a>
+    <p class="text-mist">
+      Carols in the Park is presented by <a
         href="https://www.shorebaptist.org.nz/"
+        class="font-semibold underline text-parchment underline-offset-4 hover:text-candle"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener noreferrer">Shore Baptist Church</a
       >
-        <Image
-          src={shoreBaptistLogo}
-          alt="Shore Baptist Church"
-          class="mb-4 w-48"
-          width={400}
-          height={200}
-          format="webp"
-          quality={100}
-        />
-      </a>
-      <p class="text-sm text-center text-gray-600">
-        Carols in the Park is presented by <a
-          href="https://www.shorebaptist.org.nz/"
-          class="font-bold text-black hover:underline"
-          target="_blank"
-          rel="noopener noreferrer">Shore Baptist Church</a
-        >
-      </p>
-    </div>
+    </p>
   </div>
 </footer>

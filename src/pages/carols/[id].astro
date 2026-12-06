@@ -1,139 +1,450 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import Navigation from '../../components/Navigation.astro'
+import LanguageToggle from '../../components/LanguageToggle.astro'
 import { carols } from '../../data/carols'
 
 export function getStaticPaths() {
-  return carols.map((carol) => ({
+  return carols.map((carol, index) => ({
     params: { id: carol.id },
-    props: { carol },
+    props: {
+      carol,
+      previous: carols[index - 1] ?? null,
+      next: carols[index + 1] ?? null,
+    },
   }))
 }
 
-const { carol } = Astro.props
+const { carol, previous, next } = Astro.props
 
+// The language switch only appears in years when a carol has a translation.
+const hasTranslations = carols.some((c) => c.zh)
+
+// Lyrics are grouped into verses, split on blank lines.
 // A line wrapped in *asterisks* is a refrain and is shown in italics.
-const parseLyrics = (lines: string[]) =>
-  lines.map((line) => {
+const parseLyrics = (lines: string[]) => {
+  const verses: { text: string; refrain: boolean }[][] = []
+  let verse: { text: string; refrain: boolean }[] = []
+  for (const line of lines) {
+    if (!line.trim()) {
+      if (verse.length) verses.push(verse)
+      verse = []
+      continue
+    }
     const refrain = line.match(/^\*(.+)\*$/)
-    return refrain
-      ? { text: refrain[1], refrain: true }
-      : { text: line, refrain: false }
-  })
+    verse.push(
+      refrain
+        ? { text: refrain[1], refrain: true }
+        : { text: line, refrain: false }
+    )
+  }
+  if (verse.length) verses.push(verse)
+  return verses
+}
 
 const enLyrics = parseLyrics(carol.en.lyrics)
 const zhLyrics = parseLyrics(carol.zh?.lyrics ?? carol.en.lyrics)
+
+const controlButton =
+  'flex justify-center items-center w-12 h-12 font-display font-semibold rounded-xl border border-white/20 bg-night-raised text-parchment hover:border-candle disabled:opacity-40 disabled:hover:border-white/20'
 ---
 
 <Layout
-  title={carol.en.title}
+  title={`${carol.en.title} - Carols in the Park`}
   description={`${carol.en.title} - Sing along with us!`}
+  nav={false}
 >
-  <main>
-    <div class="container px-4 py-8 mx-auto">
-      <div class="max-w-3xl p-8 mx-auto bg-white rounded-lg">
+  <!-- Apply the saved text size and background before the page paints. -->
+  <script is:inline slot="head">
+    try {
+      var root = document.documentElement
+      if (localStorage.getItem('lyricsTheme') === 'dark') {
+        root.dataset.lyricsTheme = 'dark'
+      }
+      var savedSize = localStorage.getItem('lyricsSize')
+      if (savedSize !== null && /^[0-3]$/.test(savedSize)) {
+        root.dataset.lyricsSize = savedSize
+      }
+    } catch (e) {}
+  </script>
+
+  <div class="flex flex-col flex-1 lyrics-page">
+    <header class="sticky top-0 z-20 border-b border-white/15 bg-night">
+      <div
+        class="flex gap-2 justify-between items-center py-2.5 pr-3 pl-2 mx-auto w-full max-w-3xl"
+      >
+        <a
+          href="/#carols"
+          class="flex gap-1 items-center pr-2.5 pl-1 text-lg font-semibold no-underline min-h-12 text-parchment hover:text-candle"
+        >
+          <svg
+            aria-hidden="true"
+            class="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7"></path>
+          </svg>
+          All carols
+        </a>
+        <div class="flex gap-2 items-center">
+          {hasTranslations && <LanguageToggle />}
+          <button
+            type="button"
+            class:list={[controlButton, 'text-base']}
+            aria-label="Smaller text"
+            data-lyrics-smaller>A</button
+          >
+          <button
+            type="button"
+            class:list={[controlButton, 'text-2xl']}
+            aria-label="Larger text"
+            data-lyrics-larger>A</button
+          >
+          <button
+            type="button"
+            class:list={[controlButton, '!text-candle']}
+            aria-label="Switch to dark background"
+            data-lyrics-theme-toggle
+          >
+            <svg
+              aria-hidden="true"
+              class="w-6 h-6 lyrics-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="w-6 h-6 lyrics-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-col gap-7 px-5 pt-7 pb-10 mx-auto w-full max-w-3xl">
+      <div class="flex flex-col gap-2">
+        <p class="text-sm font-bold tracking-widest uppercase lyrics-muted">
+          Carols in the Park
+        </p>
         <h1
-          class="mb-6 text-3xl font-bold text-holiday-green"
+          class="text-4xl font-bold leading-tight font-display lyrics-title"
           data-carol-title
           data-en-title={carol.en.title}
           data-zh-title={carol.zh?.title || carol.en.title}
         >
           {carol.en.title}
         </h1>
-        <div data-carol-lyrics>
-          <div data-en-lyrics>
-            {
-              enLyrics.map((line) =>
-                line.text ? (
-                  <p
-                    class:list={[
-                      'text-lg leading-tight text-gray-700',
-                      { italic: line.refrain },
-                    ]}
-                  >
-                    {line.text}
-                  </p>
-                ) : (
-                  <div class="h-6" />
-                )
-              )
-            }
-          </div>
-          <div data-zh-lyrics class="hidden">
-            {
-              zhLyrics.map((line) =>
-                line.text ? (
-                  <p
-                    class:list={[
-                      'text-lg leading-tight text-gray-700',
-                      { italic: line.refrain },
-                    ]}
-                  >
-                    {line.text}
-                  </p>
-                ) : (
-                  <div class="h-6" />
-                )
-              )
-            }
-          </div>
-        </div>
       </div>
+
+      <div class="lyrics-text" data-carol-lyrics>
+        <div class="lyrics-verses" data-en-lyrics>
+          {
+            enLyrics.map((verse) => (
+              <p>
+                {verse.map((line) => (
+                  <span class:list={['lyrics-line', { refrain: line.refrain }]}>
+                    {line.text}
+                  </span>
+                ))}
+              </p>
+            ))
+          }
+        </div>
+        {
+          carol.zh && (
+            <div class="hidden lyrics-verses" data-zh-lyrics>
+              {zhLyrics.map((verse) => (
+                <p>
+                  {verse.map((line) => (
+                    <span
+                      class:list={['lyrics-line', { refrain: line.refrain }]}
+                    >
+                      {line.text}
+                    </span>
+                  ))}
+                </p>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <nav
+        aria-label="More carols"
+        class="flex flex-col gap-2.5 pt-6 border-t lyrics-rule"
+      >
+        {
+          next && (
+            <a
+              href={`/carols/${next.id}`}
+              class="flex gap-3 justify-between items-center py-3 pr-4 pl-5 no-underline rounded-2xl transition-colors min-h-[4.25rem] bg-candle text-night hover:bg-[#ffd966]"
+            >
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-bold tracking-widest uppercase">
+                  Next carol
+                </span>
+                <span class="text-xl font-semibold leading-tight font-display">
+                  {next.en.title}
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="w-6 h-6 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          )
+        }
+        {
+          previous && (
+            <a
+              href={`/carols/${previous.id}`}
+              class="flex gap-2.5 items-center py-2.5 pr-5 pl-3.5 no-underline rounded-2xl border min-h-[3.75rem] lyrics-surface"
+            >
+              <svg
+                aria-hidden="true"
+                class="w-6 h-6 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+              <span class="flex flex-col gap-0.5">
+                <span
+                  class="text-sm font-bold tracking-widest uppercase lyrics-muted"
+                >
+                  Previous
+                </span>
+                <span class="text-lg font-semibold leading-tight font-display">
+                  {previous.en.title}
+                </span>
+              </span>
+            </a>
+          )
+        }
+        {
+          !next && (
+            <a
+              href="/#carols"
+              class="flex justify-center items-center text-lg font-semibold no-underline rounded-2xl border min-h-[3.75rem] lyrics-surface"
+            >
+              Back to all carols
+            </a>
+          )
+        }
+      </nav>
     </div>
-  </main>
+  </div>
 </Layout>
 
+<style is:global>
+  /* Light by default: the carols are sung in daylight, and dark text on
+     white is the easiest to read in the sun. */
+  .lyrics-page {
+    --lyrics-bg: #ffffff;
+    --lyrics-ink: #141a2a;
+    --lyrics-title: #141a2a;
+    --lyrics-muted: #4a5266;
+    --lyrics-refrain: #a93b28;
+    --lyrics-rule: #d9dde6;
+    --lyrics-surface: #f1f3f7;
+    background: var(--lyrics-bg);
+    color: var(--lyrics-ink);
+  }
+  html[data-lyrics-theme='dark'] .lyrics-page {
+    --lyrics-bg: #141a2a;
+    --lyrics-ink: #f5f2ea;
+    --lyrics-title: #ffcb3d;
+    --lyrics-muted: #b9c0d2;
+    --lyrics-refrain: #ffcb3d;
+    --lyrics-rule: rgba(255, 255, 255, 0.16);
+    --lyrics-surface: #1e2639;
+  }
+  .lyrics-title {
+    color: var(--lyrics-title);
+  }
+  .lyrics-muted {
+    color: var(--lyrics-muted);
+  }
+  .lyrics-rule {
+    border-color: var(--lyrics-rule);
+  }
+  .lyrics-surface {
+    background: var(--lyrics-surface);
+    border-color: var(--lyrics-rule);
+    color: var(--lyrics-ink);
+  }
+  .lyrics-text {
+    font-size: 1.3125rem;
+    font-weight: 500;
+    line-height: 1.42;
+  }
+  html[data-lyrics-size='0'] .lyrics-text {
+    font-size: 1.125rem;
+  }
+  html[data-lyrics-size='2'] .lyrics-text {
+    font-size: 1.5rem;
+  }
+  html[data-lyrics-size='3'] .lyrics-text {
+    font-size: 1.75rem;
+  }
+  .lyrics-verses:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3em;
+  }
+  /* Long lines wrap with a hanging indent so each sung line stays distinct. */
+  .lyrics-line {
+    display: block;
+    padding-left: 1.1em;
+    text-indent: -1.1em;
+  }
+  .lyrics-line.refrain {
+    font-style: italic;
+    color: var(--lyrics-refrain);
+  }
+  .lyrics-icon-sun,
+  html[data-lyrics-theme='dark'] .lyrics-icon-moon {
+    display: none;
+  }
+  html[data-lyrics-theme='dark'] .lyrics-icon-sun {
+    display: block;
+  }
+</style>
+
 <script is:inline>
-  function updateContent(language) {
-    // Ensure we have a valid language
-    if (!language) {
-      language = localStorage.getItem('selectedLanguage') || 'en';
-    }
-    console.log('Updating content to language:', language);
-    
-    // Update title
-    const titleElement = document.querySelector('[data-carol-title]')
-    if (titleElement) {
-      const newTitle = language === 'zh' 
-        ? titleElement.getAttribute('data-zh-title')
-        : titleElement.getAttribute('data-en-title');
-      console.log('Setting title to:', newTitle);
-      titleElement.textContent = newTitle;
+  ;(function () {
+    var root = document.documentElement
+    var smaller = document.querySelector('[data-lyrics-smaller]')
+    var larger = document.querySelector('[data-lyrics-larger]')
+    var themeToggle = document.querySelector('[data-lyrics-theme-toggle]')
+    var MAX_SIZE = 3
+    var DEFAULT_SIZE = 1
+
+    function save(key, value) {
+      try {
+        localStorage.setItem(key, value)
+      } catch (e) {}
     }
 
-    // Update lyrics visibility
+    function currentSize() {
+      var size = parseInt(root.dataset.lyricsSize, 10)
+      return isNaN(size) ? DEFAULT_SIZE : size
+    }
+
+    function render() {
+      var size = currentSize()
+      smaller.disabled = size <= 0
+      larger.disabled = size >= MAX_SIZE
+      themeToggle.setAttribute(
+        'aria-label',
+        root.dataset.lyricsTheme === 'dark'
+          ? 'Switch to light background'
+          : 'Switch to dark background'
+      )
+    }
+
+    function setSize(size) {
+      size = Math.max(0, Math.min(MAX_SIZE, size))
+      root.dataset.lyricsSize = String(size)
+      save('lyricsSize', String(size))
+      render()
+    }
+
+    smaller.addEventListener('click', function () {
+      setSize(currentSize() - 1)
+    })
+    larger.addEventListener('click', function () {
+      setSize(currentSize() + 1)
+    })
+    themeToggle.addEventListener('click', function () {
+      var dark = root.dataset.lyricsTheme !== 'dark'
+      if (dark) {
+        root.dataset.lyricsTheme = 'dark'
+      } else {
+        delete root.dataset.lyricsTheme
+      }
+      save('lyricsTheme', dark ? 'dark' : 'light')
+      render()
+    })
+    render()
+
+    // Keep the phone screen awake while someone is singing from this page.
+    var wakeLock = null
+    function keepAwake() {
+      if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') {
+        return
+      }
+      navigator.wakeLock
+        .request('screen')
+        .then(function (lock) {
+          wakeLock = lock
+        })
+        .catch(function () {})
+    }
+    keepAwake()
+    document.addEventListener('visibilitychange', keepAwake)
+  })()
+</script>
+
+{
+  hasTranslations && (
+    <script is:inline>
+  function updateLyricsLanguage(language) {
+    if (!language) {
+      language = localStorage.getItem('selectedLanguage') || 'en'
+    }
+    const titleElement = document.querySelector('[data-carol-title]')
+    if (titleElement) {
+      titleElement.textContent =
+        language === 'zh'
+          ? titleElement.getAttribute('data-zh-title')
+          : titleElement.getAttribute('data-en-title')
+    }
     const enLyrics = document.querySelector('[data-en-lyrics]')
     const zhLyrics = document.querySelector('[data-zh-lyrics]')
     if (enLyrics && zhLyrics) {
-      if (language === 'zh') {
-        enLyrics.classList.add('hidden')
-        zhLyrics.classList.remove('hidden')
-      } else {
-        enLyrics.classList.remove('hidden')
-        zhLyrics.classList.add('hidden')
-      }
+      enLyrics.classList.toggle('hidden', language === 'zh')
+      zhLyrics.classList.toggle('hidden', language !== 'zh')
     }
   }
-
-  // Function to initialize the page
-  function initializePage() {
-    const storedLanguage = localStorage.getItem('selectedLanguage') || 'en';
-    console.log('Initializing page with language:', storedLanguage);
-    updateContent(storedLanguage);
-  }
-
-  // Initialize when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializePage);
-  } else {
-    initializePage();
-  }
-
-  // Listen for language changes
+  updateLyricsLanguage()
   document.addEventListener('language-change', (event) => {
-    console.log('Language change event received:', event.detail);
     if (event.detail && event.detail.language) {
-      updateContent(event.detail.language);
+      updateLyricsLanguage(event.detail.language)
     }
-  });
-</script>
+  })
+    </script>
+  )
+}

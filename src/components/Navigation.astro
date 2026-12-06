@@ -2,61 +2,45 @@
 import HamburgerButton from './HamburgerButton.astro'
 import NavigationMenu from './NavigationMenu.astro'
 import LanguageToggle from './LanguageToggle.astro'
+import { carols } from '../data/carols'
 
-interface Props {
-  showBack?: boolean
-  backToCarols?: boolean
-}
-
-const { showBack = true, backToCarols = false } = Astro.props
-
-const currentPath = Astro.url.pathname
-const isHomePage = currentPath === '/'
-const isCarolPage = currentPath.startsWith('/carols/')
-
-let backText = 'Back to Home'
-let backUrl = '/'
-
-if (isCarolPage) {
-  backText = 'Back to all carols'
-  backUrl = '/'
-}
+const isHomePage = Astro.url.pathname === '/'
+// The language switch only appears in years when a carol has a translation.
+const hasTranslations = carols.some((carol) => carol.zh)
 ---
 
-<div class="">
-  <div x-data="{ isOpen: false }" class="relative">
-    <div class="flex items-center p-4">
-      <div class="flex items-center gap-4 flex-grow">
-        {
-          showBack && !isHomePage && (
-            <a
-              href={backUrl}
-              class="flex items-center gap-2 text-white hover:text-gray-300"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="currentColor"
-                class="w-5 h-5"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
-                />
-              </svg>
-              {backText}
-            </a>
-          )
-        }
-        <LanguageToggle />
-      </div>
-      <div class="flex items-center">
-        <HamburgerButton />
-      </div>
+<header x-data="{ isOpen: false }" class="relative z-30">
+  <div
+    class="flex gap-3 justify-between items-center px-5 pt-3 mx-auto w-full max-w-3xl"
+  >
+    {
+      isHomePage ? (
+        <span />
+      ) : (
+        <a
+          href="/"
+          class="flex gap-1 items-center pr-3 -ml-1 text-lg font-semibold no-underline min-h-12 text-parchment hover:text-candle"
+        >
+          <svg
+            aria-hidden="true"
+            class="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+          Home
+        </a>
+      )
+    }
+    <div class="flex gap-3 items-center">
+      {hasTranslations && <LanguageToggle />}
+      <HamburgerButton />
     </div>
-    <NavigationMenu />
   </div>
-</div>
+  <NavigationMenu />
+</header>

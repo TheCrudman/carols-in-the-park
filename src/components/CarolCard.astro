@@ -9,11 +9,20 @@ const { title, id, ...rest } = Astro.props
 
 <a
   href={`/carols/${id}`}
-  class="block p-6 transition-shadow bg-white rounded-lg shadow-md cursor-pointer hover:shadow-lg bg-opacity-100"
+  class="flex gap-3 justify-between items-center py-3 pr-3.5 pl-4 no-underline rounded-2xl border transition-colors min-h-16 border-white/10 bg-night-raised text-parchment hover:border-candle active:border-candle"
   {...rest}
 >
-  <h3 class="mb-2 text-xl font-semibold text-holiday-green carol-title">
-    {title}
-  </h3>
-  <p class="text-gray-600">Click to view lyrics</p>
+  <span class="text-lg font-semibold leading-snug carol-title">{title}</span>
+  <svg
+    aria-hidden="true"
+    class="w-6 h-6 shrink-0 text-candle"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M9 5l7 7-7 7"></path>
+  </svg>
 </a>

@@ -1,44 +1,44 @@
 ---
 const links = [
   { href: '/', label: 'Home' },
+  { href: '/#carols', label: 'Tonight’s carols' },
   { href: '/about', label: 'About' },
   { href: '/why-christmas', label: 'Why Christmas?' },
   {
     href: '/after-event',
     label: 'After the Event',
-    description: 'Lost property, Other meetings, etc.',
+    description: 'Lost property, other meetings, etc.',
   },
 ]
 ---
 
-<nav
-  x-show="isOpen"
-  x-transition:enter="transition ease-out duration-200"
-  x-transition:enter-start="opacity-0 -translate-y-4"
-  x-transition:enter-end="opacity-100 translate-y-0"
-  x-transition:leave="transition ease-in duration-150"
-  x-transition:leave-start="opacity-100 translate-y-0"
-  x-transition:leave-end="opacity-0 -translate-y-4"
-  class="fixed inset-0 z-40 bg-gray-900 bg-opacity-95"
->
-  <div class="container mx-auto px-4 py-24">
-    <ul class="space-y-6 text-center">
+<div class="absolute inset-x-0 top-full px-5 mx-auto w-full max-w-3xl">
+  <nav
+    id="site-menu"
+    aria-label="Site"
+    x-show="isOpen"
+    x-cloak
+    x-transition.opacity.duration.150ms
+    @keydown.escape.window="isOpen = false"
+    class="px-5 py-1 mt-2 rounded-2xl border shadow-2xl border-white/15 bg-night-raised shadow-black/60"
+  >
+    <ul class="divide-y divide-white/10">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="text-2xl text-white hover:text-yellow-400 transition-colors"
+              class="flex flex-col justify-center py-3 no-underline min-h-14 text-parchment hover:text-candle"
               @click="isOpen = false"
             >
-              {link.label}
+              <span class="text-lg font-semibold">{link.label}</span>
+              {link.description && (
+                <span class="text-sm text-mist">{link.description}</span>
+              )}
             </a>
-            {link.description && (
-              <p class="mt-1 text-sm text-gray-400">{link.description}</p>
-            )}
           </li>
         ))
       }
     </ul>
-  </div>
-</nav>
+  </nav>
+</div>

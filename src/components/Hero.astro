@@ -1,41 +1,112 @@
 ---
 import { Image } from 'astro:assets'
 import carolsLogo from '../../public/carols-logo.png'
+import ornament from '../../public/decoration.png'
+
+const mapUrl =
+  'https://www.google.com/maps/dir//Albany,+Auckland+0632/@-36.7267242,174.6264551,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x6d0d3b9571781933:0xfac84114e265ba1f!2m2!1d174.7088562!2d-36.7267526?entry=ttu&g_ep=EgoyMDI1MDkxMC4wIKXMDSoASAFQAw%3D%3D'
 ---
 
-<div class="container px-4 py-16 mx-auto text-center">
+<section class="relative px-5 pt-6 mx-auto w-full max-w-3xl text-center">
   <Image
-    src={carolsLogo}
-    alt="Carols in the Park"
-    class="mx-auto mb-8 w-full max-w-xl"
-    width={600}
-    height={200}
+    src={ornament}
+    alt=""
+    aria-hidden="true"
+    class="absolute left-5 -top-20 w-14 h-auto pointer-events-none -rotate-6 sm:w-16"
+    width={128}
     format="webp"
     quality={80}
   />
-  <div class="mb-2 text-2xl font-bold text-yellow-400">
-    Sunday 13th December
-  </div>
-  <div class="mb-2 text-xl font-semibold text-yellow-400">
-    Music 6:30pm-7:30pm
-    <span class="hidden sm:inline" aria-hidden="true">&middot;</span>
-    <span class="block sm:inline">Food from 5:30pm</span>
-  </div>
-  <div class="mb-8 text-xl">
+  <div class="flex flex-col gap-5 items-center">
+    <h1 class="w-full">
+      <Image
+        src={carolsLogo}
+        alt="Carols in the Park"
+        class="mx-auto w-full max-w-sm h-auto sm:max-w-md"
+        width={760}
+        format="webp"
+        quality={80}
+        loading="eager"
+      />
+    </h1>
+
+    <p class="text-4xl font-bold leading-tight font-display text-candle">
+      Sunday 13 December
+    </p>
+
+    <dl class="grid grid-cols-2 gap-2.5 w-full max-w-md">
+      <div class="flex flex-col gap-1 px-2.5 py-3.5 rounded-2xl bg-night-raised">
+        <dt class="text-sm font-semibold tracking-widest uppercase text-mist">
+          Music
+        </dt>
+        <dd class="text-lg font-semibold font-display sm:text-xl">6:30pm–7:30pm</dd>
+      </div>
+      <div class="flex flex-col gap-1 px-2.5 py-3.5 rounded-2xl bg-night-raised">
+        <dt class="text-sm font-semibold tracking-widest uppercase text-mist">
+          Food
+        </dt>
+        <dd class="text-lg font-semibold font-display sm:text-xl">From 5:30pm</dd>
+      </div>
+    </dl>
+
     <a
-      class="text-2xl text-red-400 underline hover:text-green-500"
-      href="https://www.google.com/maps/dir//Albany,+Auckland+0632/@-36.7267242,174.6264551,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x6d0d3b9571781933:0xfac84114e265ba1f!2m2!1d174.7088562!2d-36.7267526?entry=ttu&g_ep=EgoyMDI1MDkxMC4wIKXMDSoASAFQAw%3D%3D"
+      class="inline-flex gap-2 items-center text-lg font-semibold underline min-h-11 underline-offset-4 text-coral hover:text-candle"
+      href={mapUrl}
       target="_blank"
-      rel="noopener noreferrer">Albany Lakes Civic Park</a
+      rel="noopener noreferrer"
     >
+      <svg
+        aria-hidden="true"
+        class="w-5 h-5 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"
+        ></path>
+        <circle cx="12" cy="9.5" r="2.5"></circle>
+      </svg>
+      Albany Lakes Civic Park
+    </a>
+
+    <div class="flex flex-col gap-3.5 max-w-xl text-lg leading-relaxed">
+      <p>
+        Join us for an evening of Christmas carols and musical performances as
+        we celebrate Christmas together! Bring your family and friends, along
+        with picnic mats, rugs, and chairs.
+      </p>
+      <p class="text-haze">
+        Come early and grab something delicious.
+        <strong class="font-semibold text-candle">Double Dutch Fries</strong>,
+        <strong class="font-semibold text-candle">wood-fired pizzas</strong>,
+        and
+        <strong class="font-semibold text-candle">Mr Whippy ice cream</strong>
+        will be available from 5:30pm.
+      </p>
+    </div>
+
+    <a
+      href="#carols"
+      class="flex gap-2.5 justify-center items-center w-full max-w-md text-xl font-bold no-underline rounded-2xl transition-colors min-h-14 bg-candle font-display text-night hover:bg-white"
+    >
+      <svg
+        aria-hidden="true"
+        class="w-6 h-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 18V5l11-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="17" cy="16" r="3"></circle>
+      </svg>
+      Open tonight’s lyrics
+    </a>
   </div>
-  <p class="mx-auto mb-4 max-w-2xl text-gray-300">
-    Join us for an evening of Christmas carols and musical performances as we
-    celebrate Christmas together! Bring your family and friends, along with
-    picnic mats, rugs, and chairs.
-  </p>
-  <p class="mx-auto max-w-2xl text-gray-300">
-    Come early and grab something delicious. Double Dutch Fries, wood-fired
-    pizzas, and Mr Whippy ice cream will be available from 5:30pm.
-  </p>
-</div>
+</section>

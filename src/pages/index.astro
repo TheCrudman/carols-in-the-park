@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro'
 import Hero from '../components/Hero.astro'
 import CarolGrid from '../components/CarolGrid.astro'
-import Navigation from '../components/Navigation.astro'
 import ChristmasInvite from '../components/ChristmasInvite.astro'
 ---
 
@@ -10,9 +9,9 @@ import ChristmasInvite from '../components/ChristmasInvite.astro'
   title="Carols in the Park"
   description="Join us for an evening of Christmas carols and musical performances as we celebrate Christmas together! Sunday 13 December at Albany Lakes Civic Park. Music from 6:30pm, food from 5:30pm."
 >
-  <main transition:animate="fade">
+  <div class="flex flex-col gap-10">
     <Hero />
     <CarolGrid />
     <ChristmasInvite />
-  </main>
+  </div>
 </Layout>

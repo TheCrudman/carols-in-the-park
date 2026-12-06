@@ -1,104 +1,57 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import Navigation from '../components/Navigation.astro'
+import ChristmasInvite from '../components/ChristmasInvite.astro'
 ---
 
 <Layout title="After the Event - Carols in the Park">
-  <main class="text-white">
-    <div class="px-4 py-16 mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <h1 class="mb-12 text-4xl font-bold text-center">After the Event</h1>
+  <div class="flex flex-col gap-10">
+    <div class="px-5 pt-8 mx-auto w-full max-w-3xl">
+      <h1
+        class="mb-6 text-4xl font-bold leading-tight font-display text-candle"
+      >
+        After the Event
+      </h1>
 
-      <div class="space-y-12">
-        <div class="mx-auto prose prose-invert">
-          <p class="text-lg text-center">
-            Thank you for joining us at Carols in the Park! We hope you had a
-            wonderful evening celebrating Christmas with our community at Albany
-            Lakes Civic Park.
-          </p>
-        </div>
+      <div class="space-y-5 text-lg leading-relaxed">
+        <p>
+          Thank you for joining us at Carols in the Park! We hope you had a
+          wonderful evening celebrating Christmas with our community at Albany
+          Lakes Civic Park.
+        </p>
 
-        <div class="p-6 rounded-lg backdrop-blur-sm bg-gray-900/50">
-          <h2 class="mb-4 text-2xl font-semibold">Lost Items</h2>
-          <p class="text-gray-200">
+        <div class="p-5 rounded-2xl bg-night-raised">
+          <h2 class="mb-2 text-2xl font-semibold font-display">Lost Items</h2>
+          <p class="text-haze">
             If you've misplaced any belongings during the event, please contact
-            Short Baptist by emailing <a
-              class="text-red-400 underline hover:text-red-300"
+            Shore Baptist by emailing <a
+              class="underline break-words text-coral underline-offset-4 hover:text-candle"
               href="mailto:info@shorebaptist.org.nz">info@shorebaptist.org.nz</a
             >. Our team will do their best to help reunite you with your lost
             items.
           </p>
         </div>
 
-        <div class="p-6 rounded-lg backdrop-blur-sm bg-gray-900/50">
-          <h2 class="mb-4 text-2xl font-semibold">Questions About the Event</h2>
-          <p class="text-gray-200">
+        <div class="p-5 rounded-2xl bg-night-raised">
+          <h2 class="mb-2 text-2xl font-semibold font-display">
+            Questions About the Event
+          </h2>
+          <p class="text-haze">
             Did any of the carols, stories, or messages shared during the
             evening spark questions? We'd love to chat with you. Email us at <a
-              class="text-red-400 underline hover:text-red-300"
+              class="underline break-words text-coral underline-offset-4 hover:text-candle"
               href="mailto:info@shorebaptist.org.nz">info@shorebaptist.org.nz</a
             > to get in touch with our team who will be happy to discuss any aspect
             of the event with you.
           </p>
         </div>
-
-        <div
-          class="overflow-hidden relative text-center rounded-lg backdrop-blur-sm bg-gray-900/90"
-        >
-          <!-- Background gradient overlay -->
-          <div
-            class="absolute inset-0 bg-gradient-to-br to-transparent from-blue-900/30"
-          >
-          </div>
-
-          <!-- Content with relative positioning -->
-          <div class="relative p-12 space-y-6">
-            <h2 class="mb-2 text-4xl font-light tracking-wider">
-              SHORE BAPTIST CHURCH
-            </h2>
-            <div class="space-y-2">
-              <p class="text-2xl font-light tracking-wider">
-                WISHES YOU A VERY
-              </p>
-              <p
-                class="text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 drop-shadow-lg"
-              >
-                Merry Christmas
-              </p>
-            </div>
-
-            <div class="mx-auto mt-8 space-y-4 max-w-2xl">
-              <p class="text-xl tracking-wide text-gray-100">
-                and we'd like to extend a heartfelt invitation to you and your
-                family to our
-              </p>
-              <p class="text-2xl font-semibold text-yellow-300">
-                CHRISTMAS DAY SERVICE
-              </p>
-
-              <div class="inline-block mt-6 space-y-2">
-                <p class="text-3xl font-semibold text-yellow-300">9:30am</p>
-                <p class="text-xl">at our new church location</p>
-                <p class="font-light text-gray-300">
-                  5-7 Corinthian Drive, Albany
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Decorative stars -->
-          <div class="absolute top-8 left-8 text-2xl text-white/20">✧</div>
-          <div class="absolute top-12 right-12 text-xl text-white/20">✦</div>
-          <div class="absolute bottom-8 left-16 text-xl text-white/20">✦</div>
-          <div class="absolute right-8 bottom-12 text-2xl text-white/20">✧</div>
-        </div>
-
-        <div class="text-lg text-center text-gray-200">
-          <p>
-            Thank you again for being part of this special evening. We look
-            forward to connecting with you.
-          </p>
-        </div>
       </div>
     </div>
-  </main>
+
+    <ChristmasInvite />
+
+    <p class="px-5 mx-auto w-full max-w-3xl text-lg text-center text-haze">
+      Thank you again for being part of this special evening. We look forward
+      to connecting with you.
+    </p>
+  </div>
 </Layout>
