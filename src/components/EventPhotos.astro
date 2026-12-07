@@ -5,8 +5,9 @@ import choir from '../assets/photos/choir.jpg'
 import foodTrucks from '../assets/photos/food-trucks.jpg'
 import band from '../assets/photos/band.jpg'
 
-// Kept deliberately small, and not linked to larger versions, so the photos
-// give a feel for the evening without putting anyone's face on display.
+// Kept deliberately small (never wider than about 175px, on any screen), and
+// not linked to larger versions, so the photos give a feel for the evening
+// without putting anyone's face on display.
 const photos = [
   {
     src: lawn,
@@ -31,7 +32,9 @@ const photos = [
   aria-label="Photos from previous years"
   class="px-5 mx-auto w-full max-w-3xl"
 >
-  <ul class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+  <ul
+    class="grid grid-cols-2 gap-2.5 mx-auto max-w-[22.5rem] sm:grid-cols-4 sm:max-w-none"
+  >
     {
       photos.map((photo) => (
         <li>
@@ -40,7 +43,7 @@ const photos = [
             alt={photo.alt}
             class="object-cover w-full h-auto rounded-2xl aspect-[3/2]"
             widths={[240, 480]}
-            sizes="(min-width: 640px) 175px, 50vw"
+            sizes="175px"
             format="webp"
             quality={75}
             loading="lazy"
