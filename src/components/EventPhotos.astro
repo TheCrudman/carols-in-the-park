@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets'
+import lawn from '../assets/photos/lawn.jpg'
+import choir from '../assets/photos/choir.jpg'
+import foodTrucks from '../assets/photos/food-trucks.jpg'
+import band from '../assets/photos/band.jpg'
+
+// Kept deliberately small, and not linked to larger versions, so the photos
+// give a feel for the evening without putting anyone's face on display.
+const photos = [
+  {
+    src: lawn,
+    alt: 'Families on picnic chairs and rugs on the lawn, watching the choir by the lake in the evening sun',
+  },
+  {
+    src: choir,
+    alt: 'The choir singing on stage in Santa hats, with wooden Christmas trees and a manger in front',
+  },
+  {
+    src: foodTrucks,
+    alt: 'Food trucks beside the stage, with the crowd settled on the grass',
+  },
+  {
+    src: band,
+    alt: 'The view from behind the band, looking out at a full lawn',
+  },
+]
+---
+
+<section
+  aria-label="Photos from previous years"
+  class="px-5 mx-auto w-full max-w-3xl"
+>
+  <ul class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    {
+      photos.map((photo) => (
+        <li>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            class="object-cover w-full h-auto rounded-2xl aspect-[3/2]"
+            widths={[240, 480]}
+            sizes="(min-width: 640px) 175px, 50vw"
+            format="webp"
+            quality={75}
+            loading="lazy"
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-2.5 text-sm text-center text-mist">
+    Scenes from previous years at Albany Lakes Civic Park
+  </p>
+</section>
